@@ -12,7 +12,7 @@
     --gold:#d9b779;
     --muted:#9fb0d0;
     --line:rgba(217,183,121,.22);
-    --bar:116px;
+    --bar:166px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
@@ -181,15 +181,28 @@
   footer a:hover{border-bottom-color:var(--gold)}
   section{margin-top:46px}
 
-  /* ---------- player ---------- */
-  .player{
-    position:fixed;left:0;right:0;bottom:0;z-index:5;
+  /* ---------- barra fissa in basso: YouTube sopra, lettore sotto ---------- */
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:6}
+
+  .yt{
+    display:block;text-align:center;text-decoration:none;
     background:rgba(8,15,36,.93);
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     border-top:1px solid var(--line);
-    transform:translateY(100%);transition:transform .35s ease;
+    color:var(--gold);font-size:.78rem;letter-spacing:.1em;
+    padding:11px 16px;
   }
-  .player.on{transform:translateY(0)}
+  .yt span{border-bottom:1px solid rgba(217,183,121,.45);padding-bottom:1px}
+  .yt:hover span{border-bottom-color:var(--gold)}
+  .yt svg{width:15px;height:15px;fill:currentColor;vertical-align:-2px;margin-right:7px}
+
+  .player{
+    background:rgba(8,15,36,.93);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .35s ease;
+  }
+  .player.on{max-height:220px}
   .p-in{max-width:680px;margin:0 auto;padding:12px 22px 16px}
 
   .seek{
@@ -273,11 +286,14 @@
 
   <footer>
     <p>Musica e testi &copy; REDmoro &mdash; Michele Moro Original Songs</p>
-    <p class="social">Seguimi su <a href="https://www.youtube.com/@michelemoro-songs" target="_blank" rel="noopener">YouTube</a></p>
   </footer>
 
 </div>
 
+<div class="dock">
+<a class="yt" href="https://www.youtube.com/@michelemoro-songs" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/></svg><span>Seguimi su YouTube</span>
+</a>
 <div class="player" id="player">
   <div class="p-in">
     <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Posizione nel brano" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -299,6 +315,7 @@
       </div>
     </div>
   </div>
+</div>
 </div>
 
 <audio id="au" preload="none"></audio>
