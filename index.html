@@ -97,6 +97,12 @@
   .lyrbtn:hover{color:var(--gold);border-color:var(--gold)}
   .lyrbtn[aria-expanded="true"]{color:var(--gold);border-color:var(--gold)}
 
+  .dedica{
+    font-style:italic;color:var(--gold);font-size:.92rem;
+    padding:18px 4px 6px;opacity:.9
+  }
+  li:first-child .dedica{padding-top:6px}
+
   .lyr{padding:4px 2px 20px}
   .lyr-head{
     display:grid;grid-template-columns:1fr 1fr;gap:20px;
@@ -281,7 +287,9 @@
   ];
   var BONUS=[
     ["Stay Here","audio/p3.mp3","4:14"],
-    ["Your Side of the Drawer","audio/p2.mp3","3:18"]
+    ["Your Side of the Drawer","audio/p2.mp3","3:18"],
+    ["Some Fires Never Fade","audio/p4.mp3","3:58","p4",
+     "Dedicata agli amici Scout del Padova 9"]
   ];
 
   var au=document.getElementById('au');
@@ -325,6 +333,14 @@
   function build(data,ol,key,numbered){
     data.forEach(function(t,i){
       var li=document.createElement('li');
+
+      if(t[4]){                       // dedica, sopra il titolo
+        var ded=document.createElement('p');
+        ded.className='dedica';
+        ded.textContent=t[4];
+        li.appendChild(ded);
+      }
+
       var row=document.createElement('div');
       row.className='row';
 
